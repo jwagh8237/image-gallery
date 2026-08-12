@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Upload — Family Gallery{% endblock %}
+{% block content %}
+<h1>Upload photos</h1>
+
+{% if messages %}
+<ul style="list-style:none; padding:0;">
+  {% for m in messages %}
+  <li style="padding:8px 12px; margin-bottom:6px; border-radius:6px; background:{% if m.tags == 'error' %}#fbeaea{% else %}#eaf7ec{% endif %}; color:{% if m.tags == 'error' %}#a33{% else %}#2a7a3b{% endif %};">
+    {{ m }}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" style="max-width:420px;">
+  {% csrf_token %}
+  <label for="id_images">Choose one or more photos</label><br>
+  <input type="file" name="images" id="id_images" accept="image/*" multiple required
+         style="width:100%; margin:8px 0 16px;" onchange="updateCount(this)">
+  <div id="file-count" style="font-size:0.85rem; color:#7a7a7a; margin-bottom:16px;"></div>
+
+  <label for="id_caption">Caption (optional, applied to all selected photos)</label><br>
+  <input type="text" name="caption" id="id_caption" placeholder="e.g. Diwali 2026"
+         style="width:100%; padding:10px; margin:8px 0 16px; border:1px solid #ddd; border-radius:6px;">
+
+  <button class="btn" type="submit">Upload</button>
+  <a href="{% url 'gallery' %}" style="margin-left:10px;">Cancel</a>
+</form>
+
+<script>
+function updateCount(input) {
+  const el = document.getElementById('file-count');
+  const n = input.files.length;
+  el.textContent = n ? `${n} file${n > 1 ? 's' : ''} selected` : '';
+}
+</script>
+{% endblock %}
